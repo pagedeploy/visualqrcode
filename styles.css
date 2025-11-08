@@ -1,0 +1,153 @@
+html,
+body {
+  box-sizing: border-box
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: inherit
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 24px;
+  color: #111;
+}
+
+.field {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.examples {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 0px;
+  margin-bottom: 20px;
+  align-items: flex-start;
+}
+
+.examples img {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  display: block;
+}
+
+.toggle-text {
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  margin-bottom: 20px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+h1 {
+  margin: 12px 0px 20px 0px;
+}
+
+label {
+  display: inline-block;
+  width: 130px;
+}
+
+input[type=text],
+input[type=number],
+select {
+  padding: 8px;
+  font-size: 0.95rem;
+}
+
+input[type=file] {
+  font-size: 1rem;
+}
+
+input::file-selector-button {
+  padding: 6px 10px;
+}
+
+button {
+  padding: 6px 10px;
+  font-size: 1rem;
+  margin-right: 8px;
+  margin-top: 20px;
+}
+
+.offsetRow {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#offset {
+  flex: 1;
+  max-width: 192px;
+}
+
+canvas {
+  display: block;
+  margin-top: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  max-width: 100%;
+  height: auto;
+}
+
+#warning {
+  color: #b00;
+  margin-top: 20px;
+  font-weight: 500;
+  display: none;
+}
+
+.blurb {
+  margin: -4px 0 20px 0;
+  max-width: 720px;
+  line-height: 1.4;
+}
+
+.site-footer {
+  margin-top: 20px;
+  font-size: 0.9rem;
+}
+
+@media (max-width:480px) {
+  body {
+    margin: 12px
+  }
+
+  label {
+    display: block;
+    width: auto;
+    margin-bottom: 2px
+  }
+
+  .field {
+    flex-direction: column;
+    align-items: flex-start
+  }
+
+  .offset-row {
+    flex-direction: column;
+    align-items: flex-start
+  }
+
+  #offset {
+    max-width: none;
+    width: 100%
+  }
+
+  canvas {
+    max-width: calc(100vw - 24px)
+  }
+}

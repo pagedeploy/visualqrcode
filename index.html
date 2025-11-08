@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta property="og:title" content="Visual QR Code Generator" />
+    <meta
+      property="og:description"
+      content="This highly customizable generator is free and makes visual QR code creation fast and simple."
+    />
+    <meta
+      property="og:image"
+      content="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualqrcode.png?raw=true"
+    />
+    <meta property="og:url" content="https://pagedeploy.github.io/visualqrcode" />
+    <meta property="og:type" content="website" />
+
+    <title>Visual QR Code Generator</title>
+    <link
+      rel="icon"
+      href="https://github.com/pagedeploy/cdn/blob/main/visualqr/qrcode.png?raw=true"
+      type="image/png"
+    />
+    
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="styles.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  </head>
+
+  <body>
+    <h1>Visual QR Code Generator</h1>
+    <button id="toggleExamples" class="toggle-text" type="button">Hide Examples</button>
+    <div class="examples">
+      <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualgoogle.png?raw=true" alt="Example 1">
+      <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualsteve.png?raw=true" alt="Example 2">
+    </div>
+    <p class="blurb">This free QR code generator makes visual QR creation fast and simple, with no limits or accounts
+      needed. Enter a destination URL and upload a background image to embed the QR, or skip the image and download
+      a transparent PNG to place on your own artwork. Then change the version size, error correction, alignment style,
+      and module shape as desired. Additionally, enable "Scale to Fit" to automatically size and center the QR over
+      your image, or turn it off to control margins manually and use the offset slider to nudge the QR along the image's
+      dominant axis. This generator runs completely in browser and was mostly vibe-coded using ChatGPT and Copilot.</p>
+
+    <div class="field">
+      <label>Text / URL:</label>
+      <input id="text" type="text" value="https://example.com">
+    </div>
+    <div class="field">
+      <label>Background:</label>
+      <input id="bgfile" type="file" accept="image/*">
+    </div>
+    <div class="field">
+      <label>Version:</label>
+      <select id="version"></select>
+    </div>
+    <div class="field">
+      <label>Error Correction:</label>
+      <select id="ecc">
+        <option value="L">L (7%)</option>
+        <option value="M">M (15%)</option>
+        <option value="Q" selected>Q (25%)</option>
+        <option value="H">H (30%)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Alignment Style:</label>
+      <select id="style">
+        <option value="square" selected>Square</option>
+        <option value="rounded">Rounded</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Module Shape:</label>
+      <select id="innerStyle">
+        <option value="square" selected>Square</option>
+        <option value="rounded">Rounded</option>
+        <option value="circle">Circle</option>
+        <option value="star">Star</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label>Scale to Fit:</label>
+      <select id="scaleFit">
+        <option value="yes" selected>Yes</option>
+        <option value="no">No</option>
+      </select>
+    </div>
+
+    <div class="field" id="marginContainer">
+      <label>Margin Count:</label>
+      <select id="marginOverride">
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+      </select>
+    </div>
+    <div class="offsetRow">
+      <label id="offsetLabel">Offset (%):</label>
+      <input id="offset" type="range" min="0" max="100" value="50">
+    </div>
+
+    <button id="download">Download PNG</button>
+
+    <div id="warning"></div>
+    <canvas id="canvas"></canvas>
+
+    <footer class="site-footer">&copy; 2025 Sachin Agrawal</footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
