@@ -25,91 +25,102 @@
 
     <link rel="stylesheet" href="styles.css">
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.5.2/qrcode.min.js" integrity="sha512-c3HC2N32Up+KwxhFN2dZkoDWSdxWqwzDJCnroUffjS/HBQHf5Ou1uFpqIT0rOIJ5fW8TxHmUpCDndH2A6xNhpQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   </head>
 
   <body>
-    <h1>Visual QR Code Generator</h1>
-    <button id="toggleExamples" class="toggle-text" type="button">Hide Examples</button>
-    <div class="examples">
-      <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualgoogle.png?raw=true" alt="Example 1">
-      <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualsteve.png?raw=true" alt="Example 2">
-    </div>
-    <p class="blurb">This free QR code generator makes visual QR creation fast and simple, with no limits or accounts
-      needed. Enter a destination URL and upload a background image to embed the QR, or skip the image and download
-      a transparent PNG to place on your own artwork. Then change the version size, error correction, alignment style,
-      and module shape as desired. Additionally, enable "Scale to Fit" to automatically size and center the QR over
-      your image, or turn it off to control margins manually and use the offset slider to nudge the QR along the image's
-      dominant axis. This generator runs completely in-browser and was mostly vibe-coded using ChatGPT and Copilot.</p>
+    <main class="container">
+      <h1>Visual QR Code Generator</h1>
+      <button id="toggleExamples" class="toggle-text" type="button">Hide Examples</button>
+      
+      <div class="examples">
+        <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualgoogle.png?raw=true" alt="Example 1">
+        <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualsteve.png?raw=true" alt="Example 2">
+      </div>
+      
+      <p class="blurb">This free QR code generator makes visual QR creation fast and simple, with no limits or accounts needed. Enter a destination URL and upload a background image to embed the QR, or skip the image to download a transparent PNG that can be placed on your own artwork. Then change the version size, error correction, alignment style, and module shape as desired. Additionally, enable "Scale to Fit" to automatically size and center the QR over your image, or turn it off to control margins manually and use the offset slider to nudge the QR along the image's dominant axis. All parameters can also be passed as URL query parameters. This generator runs completely in-browser and was mostly vibe-coded using various AI tools.</p>
 
-    <div class="field">
-      <label>Text / URL:</label>
-      <input id="text" type="text" value="https://example.com">
-    </div>
-    <div class="field">
-      <label>Background:</label>
-      <input id="bgfile" type="file" accept="image/*">
-    </div>
-    <div class="field">
-      <label>Version:</label>
-      <select id="version"></select>
-    </div>
-    <div class="field">
-      <label>Error Correction:</label>
-      <select id="ecc">
-        <option value="L">L (7%)</option>
-        <option value="M">M (15%)</option>
-        <option value="Q" selected>Q (25%)</option>
-        <option value="H">H (30%)</option>
-      </select>
-    </div>
-    <div class="field">
-      <label>Alignment Style:</label>
-      <select id="style">
-        <option value="square" selected>Square</option>
-        <option value="rounded">Rounded</option>
-      </select>
-    </div>
+      <div class="form-grid">
+        <div class="field full-width">
+          <label>Text / URL:</label>
+          <input id="text" type="text" value="https://example.com">
+        </div>
+        
+        <div class="field full-width">
+          <label>Background:</label>
+          <input id="bgfile" type="file" accept="image/*">
+        </div>
+        
+        <div class="field">
+          <label>Version:</label>
+          <select id="version"></select>
+        </div>
+        
+        <div class="field">
+          <label>Error Correction:</label>
+          <select id="ecc">
+            <option value="L">L (7%)</option>
+            <option value="M">M (15%)</option>
+            <option value="Q" selected>Q (25%)</option>
+            <option value="H">H (30%)</option>
+          </select>
+        </div>
+        
+        <div class="field">
+          <label>Alignment Style:</label>
+          <select id="style">
+            <option value="square" selected>Square</option>
+            <option value="rounded">Rounded</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label>Module Shape:</label>
-      <select id="innerStyle">
-        <option value="square" selected>Square</option>
-        <option value="rounded">Rounded</option>
-        <option value="circle">Circle</option>
-        <option value="star">Star</option>
-      </select>
-    </div>
+        <div class="field">
+          <label>Module Shape:</label>
+          <select id="innerStyle">
+            <option value="square" selected>Square</option>
+            <option value="rounded">Rounded</option>
+            <option value="circle">Circle</option>
+            <option value="star">Star</option>
+          </select>
+        </div>
 
-    <div class="field">
-      <label>Scale to Fit:</label>
-      <select id="scaleFit">
-        <option value="yes" selected>Yes</option>
-        <option value="no">No</option>
-      </select>
-    </div>
+        <div class="field">
+          <label>Scale to Fit:</label>
+          <select id="scaleFit">
+            <option value="yes" selected>Yes</option>
+            <option value="no">No</option>
+          </select>
+        </div>
 
-    <div class="field" id="marginContainer">
-      <label>Margin Count:</label>
-      <select id="marginOverride">
-        <option value="1" selected>1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-        <option value="4">4</option>
-        <option value="5">5</option>
-      </select>
-    </div>
-    <div class="offsetRow">
-      <label id="offsetLabel">Offset (%):</label>
-      <input id="offset" type="range" min="0" max="100" value="50">
-    </div>
+        <div class="field" id="marginContainer">
+          <label>Margin Count:</label>
+          <select id="marginOverride">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        
+        <div class="field full-width offsetRow">
+          <label id="offsetLabel">Offset (%):</label>
+          <input id="offset" type="range" min="0" max="100" value="50">
+        </div>
+      </div>
 
-    <button id="download">Download PNG</button>
+      <button id="copyLink" class="primary-btn">Copy Link</button>
+      
+      <div id="warning"></div>
+      
+      <div class="canvas-container">
+        <canvas id="canvas"></canvas>
+      </div>
 
-    <div id="warning"></div>
-    <canvas id="canvas"></canvas>
+      <button id="download" class="primary-btn">Download PNG</button>
 
-    <footer class="site-footer">&copy; 2025-2026 Sachin Agrawal</footer>
+      <footer class="site-footer">&copy; 2025-2026 Sachin Agrawal</footer>
+    </main>
 
     <script src="script.js"></script>
   </body>
