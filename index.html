@@ -38,76 +38,202 @@
         <img src="https://github.com/pagedeploy/cdn/blob/main/visualqr/visualsteve.png?raw=true" alt="Example 2">
       </div>
       
-      <p class="blurb">This free QR code generator makes visual QR creation fast and simple, with no limits or accounts needed. Enter a destination URL and upload a background image to embed the QR, or skip the image to download a transparent PNG that can be placed on your own artwork. Then change the version size, error correction, alignment style, and module shape as desired. Additionally, enable "Scale to Fit" to automatically size and center the QR over your image, or turn it off to control margins manually and use the offset slider to nudge the QR along the image's dominant axis. All parameters can also be passed as URL query parameters. This generator runs completely in-browser and was mostly vibe-coded using various AI tools.</p>
+      <p class="blurb">This free QR code generator makes visual QR creation fast and simple, with no limits or accounts needed. Enter a destination URL and upload a background image to embed the QR, or skip the image to download a transparent PNG that can be placed on your own artwork. Then change the version size, error correction, and the alignment frame, alignment, and module shapes as desired. Colors are fully customizable too, including the foreground and background colors, as well as the colors of the alignment frames and their centers. Turn "Transparency" off for a plain opaque code with no background image, and add a center image to drop a logo into the middle. Additionally, enable "Scale to Fit" to automatically size and center the QR over your image, or turn it off to control margins manually and use the offset slider to nudge the QR along the image's dominant axis. All parameters can also be passed as URL query parameters. This generator runs completely in-browser and was mostly vibe-coded using various AI tools.</p>
 
-      <div class="form-grid">
-        <div class="field full-width">
-          <label>Text / URL:</label>
-          <input id="text" type="text" value="https://example.com">
-        </div>
-        
-        <div class="field full-width">
-          <label>Background:</label>
-          <input id="bgfile" type="file" accept="image/*">
-        </div>
-        
-        <div class="field">
-          <label>Version:</label>
-          <select id="version"></select>
-        </div>
-        
-        <div class="field">
-          <label>Error Correction:</label>
-          <select id="ecc">
-            <option value="L">L (7%)</option>
-            <option value="M">M (15%)</option>
-            <option value="Q" selected>Q (25%)</option>
-            <option value="H">H (30%)</option>
-          </select>
-        </div>
-        
-        <div class="field">
-          <label>Alignment Style:</label>
-          <select id="style">
-            <option value="square" selected>Square</option>
-            <option value="rounded">Rounded</option>
-          </select>
-        </div>
+      <section class="form-section">
+        <h2>Content</h2>
+        <div class="form-grid">
+          <div class="field full-width">
+            <label>Text / URL:</label>
+            <input id="text" type="text" value="https://example.com">
+          </div>
 
-        <div class="field">
-          <label>Module Shape:</label>
-          <select id="innerStyle">
-            <option value="square" selected>Square</option>
-            <option value="rounded">Rounded</option>
-            <option value="circle">Circle</option>
-            <option value="star">Star</option>
-          </select>
-        </div>
+          <div class="field">
+            <label>Version:</label>
+            <select id="version"></select>
+          </div>
 
-        <div class="field">
-          <label>Scale to Fit:</label>
-          <select id="scaleFit">
-            <option value="yes" selected>Yes</option>
-            <option value="no">No</option>
-          </select>
+          <div class="field">
+            <label>Error Correction:</label>
+            <select id="ecc">
+              <option value="L">L (7%)</option>
+              <option value="M">M (15%)</option>
+              <option value="Q" selected>Q (25%)</option>
+              <option value="H">H (30%)</option>
+            </select>
+          </div>
         </div>
+      </section>
 
-        <div class="field" id="marginContainer">
-          <label>Margin Count:</label>
-          <select id="marginOverride">
-            <option value="1" selected>1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-          </select>
+      <section class="form-section">
+        <h2>Images</h2>
+        <div class="form-grid">
+          <div class="field full-width" id="bgContainer">
+            <label>Background:</label>
+            <div class="file-row">
+              <input id="bgfile" type="file" accept="image/*">
+              <button id="clearBg" class="clear-btn" type="button" aria-label="Remove background image" title="Remove">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field full-width">
+            <label>Center Image:</label>
+            <div class="file-row">
+              <input id="centerfile" type="file" accept="image/*">
+              <button id="clearCenter" class="clear-btn" type="button" aria-label="Remove center image" title="Remove">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="field" id="centerSizeContainer">
+            <label>Center Size (%):</label>
+            <select id="centerSize">
+              <option value="10">10</option>
+              <option value="15">15</option>
+              <option value="20" selected>20</option>
+              <option value="25">25</option>
+              <option value="30">30</option>
+            </select>
+          </div>
         </div>
-        
-        <div class="field full-width offsetRow">
-          <label id="offsetLabel">Offset (%):</label>
-          <input id="offset" type="range" min="0" max="100" value="50">
+      </section>
+
+      <section class="form-section">
+        <h2>Shape</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Alignment Frame:</label>
+            <select id="style">
+              <option value="square" selected>Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="circle">Circle</option>
+              <option value="leaf">Leaf</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Alignment Shape:</label>
+            <select id="eyeBall">
+              <option value="square" selected>Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="circle">Circle</option>
+              <option value="diamond">Diamond</option>
+              <option value="leaf">Leaf</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Module Shape:</label>
+            <select id="innerStyle">
+              <option value="square" selected>Square</option>
+              <option value="rounded">Rounded</option>
+              <option value="circle">Circle</option>
+              <option value="diamond">Diamond</option>
+              <option value="star">Star</option>
+              <option value="offset-cube">Offset Cube</option>
+              <option value="bars-h">Horizontal Bars</option>
+              <option value="bars-v">Vertical Bars</option>
+              <option value="connected">Connected Rounded</option>
+              <option value="smooth">Connected Smooth</option>
+              <option value="pointed">Connected Pointed</option>
+            </select>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Color</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Transparency:</label>
+            <select id="solid">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Background Color:</label>
+            <input id="bgColor" type="color" value="#ffffff">
+          </div>
+
+          <div class="field">
+            <label>Foreground:</label>
+            <select id="fgMode">
+              <option value="single" selected>Single Color</option>
+              <option value="gradient">Color Gradient</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label id="fgColorLabel">Foreground Color:</label>
+            <input id="fgColor" type="color" value="#000000">
+          </div>
+
+          <div class="field" id="fgColor2Container">
+            <label>Gradient End Color:</label>
+            <input id="fgColor2" type="color" value="#008f64">
+          </div>
+
+          <div class="field" id="gradTypeContainer">
+            <label>Gradient Type:</label>
+            <select id="gradType">
+              <option value="linear" selected>Linear</option>
+              <option value="radial">Radial</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Custom Alignment Color:</label>
+            <select id="customEye">
+              <option value="no" selected>No</option>
+              <option value="yes">Yes</option>
+            </select>
+          </div>
+
+          <div class="field" id="eyeFrameColorContainer">
+            <label>Alignment Frame Color:</label>
+            <input id="eyeFrameColor" type="color" value="#000000">
+          </div>
+
+          <div class="field" id="eyeBallColorContainer">
+            <label>Alignment Shape Color:</label>
+            <input id="eyeBallColor" type="color" value="#000000">
+          </div>
+        </div>
+      </section>
+
+      <section class="form-section">
+        <h2>Placement</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label>Scale to Fit:</label>
+            <select id="scaleFit">
+              <option value="yes" selected>Yes</option>
+              <option value="no">No</option>
+            </select>
+          </div>
+
+          <div class="field" id="marginContainer">
+            <label>Margin Count:</label>
+            <select id="marginOverride">
+              <option value="1" selected>1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </div>
+
+          <div class="field full-width offsetRow">
+            <label id="offsetLabel">Offset (%):</label>
+            <input id="offset" type="range" min="0" max="100" value="50">
+          </div>
+        </div>
+      </section>
 
       <button id="copyLink" class="primary-btn">Copy Link</button>
       
